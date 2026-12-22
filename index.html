@@ -1,161 +1,207 @@
 <!doctype html>
-<html lang="zh-CN">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>cone 0.9.6 — 下载</title>
-<meta name="description" content="cone 0.9.6 下载。cone 是一门直接由 cone 源码生成 MASM32 汇编源文件的语言。">
-<meta name="theme-color" content="#0b0f14">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 6 L54 50 H10 Z' fill='%235eead4'/%3E%3Cellipse cx='32' cy='50' rx='22' ry='6' fill='%2334d399'/%3E%3C/svg%3E">
-<style>
-  :root{
-    --bg:#0b0f14;
-    --ink:#e8f1f2;
-    --muted:#8aa0a6;
-    --mint:#5eead4;
-    --mint-deep:#34d399;
-    --line:rgba(94,234,212,.14);
-  }
-  *{box-sizing:border-box}
-  html,body{height:100%}
-  body{
-    margin:0;
-    background:var(--bg);
-    color:var(--ink);
-    font-family:ui-monospace,SFMono-Regular,"Cascadia Code",Consolas,"Liberation Mono","WenQuanYi Micro Hei",monospace;
-    display:grid;
-    place-items:center;
-    padding:24px;
-    overflow:hidden;
-  }
-  body::before{
-    content:"";
-    position:fixed;inset:0;pointer-events:none;
-    background-image:
-      linear-gradient(rgba(94,234,212,.045) 1px,transparent 1px),
-      linear-gradient(90deg,rgba(94,234,212,.045) 1px,transparent 1px);
-    background-size:44px 44px;
-    -webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 45%,#000 20%,transparent 100%);
-    mask-image:radial-gradient(ellipse 70% 60% at 50% 45%,#000 20%,transparent 100%);
-  }
-  body::after{
-    content:"";
-    position:fixed;inset:0;pointer-events:none;
-    background:
-      radial-gradient(45% 40% at 22% 24%,rgba(52,211,153,.16),transparent 70%),
-      radial-gradient(50% 45% at 80% 76%,rgba(99,102,241,.14),transparent 72%),
-      radial-gradient(120% 100% at 50% 50%,transparent 40%,rgba(0,0,0,.55) 100%);
-  }
-  main{
-    position:relative;z-index:1;
-    width:min(100%,560px);
-    text-align:center;
-    padding:56px 32px 44px;
-    border:1px solid var(--line);
-    border-radius:24px;
-    background:linear-gradient(160deg,rgba(20,28,34,.82),rgba(11,15,20,.72));
-    -webkit-backdrop-filter:blur(8px);
-    backdrop-filter:blur(8px);
-    box-shadow:0 24px 80px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.04);
-  }
-  .mark{width:64px;height:64px;margin:0 auto 22px;display:block;filter:drop-shadow(0 0 18px rgba(94,234,212,.35))}
-  h1{
-    margin:0;
-    font-size:clamp(44px,9vw,68px);
-    line-height:1;
-    letter-spacing:-.06em;
-    font-weight:700;
-    background:linear-gradient(180deg,#fff,var(--mint));
-    -webkit-background-clip:text;background-clip:text;color:transparent;
-  }
-  .ver{
-    display:inline-block;margin:16px 0 0;
-    padding:4px 12px;border:1px solid var(--line);border-radius:999px;
-    font-size:13px;letter-spacing:.18em;color:var(--mint);
-    background:rgba(94,234,212,.06);
-  }
-  .tagline{margin:22px auto 34px;max-width:30em;font-size:14px;line-height:1.9;color:var(--muted)}
-  .download{
-    display:inline-flex;align-items:center;gap:14px;
-    min-width:288px;padding:16px 22px;
-    border:1px solid rgba(94,234,212,.45);border-radius:14px;
-    background:linear-gradient(135deg,var(--mint),var(--mint-deep));
-    color:#06231d;text-decoration:none;font-weight:700;font-size:16px;
-    box-shadow:0 10px 30px rgba(52,211,153,.24),inset 0 1px 0 rgba(255,255,255,.35);
-    transition:transform .18s ease,box-shadow .18s ease,filter .18s ease;
-  }
-  .download:hover{transform:translateY(-2px);filter:brightness(1.06);box-shadow:0 16px 40px rgba(52,211,153,.34)}
-  .download:active{transform:translateY(0)}
-  .download:focus-visible{outline:3px solid #fff;outline-offset:4px}
-  .btns{display:flex;flex-direction:column;align-items:center;gap:14px;margin:0 auto}
-  .download.secondary{
-    background:transparent;color:var(--mint);font-weight:600;
-    box-shadow:inset 0 0 0 1px rgba(94,234,212,.4);
-  }
-  .download.secondary:hover{background:rgba(94,234,212,.08);box-shadow:0 10px 28px rgba(52,211,153,.16),inset 0 0 0 1px rgba(94,234,212,.6)}
-  .notes{
-    margin:30px auto 0;max-width:36em;text-align:left;
-    font-size:12px;line-height:1.85;color:var(--muted);
-    white-space:pre-line;
-  }
-  .ico{font-size:20px;line-height:1}
-  .label{flex:1;text-align:left}
-  .meta{font-size:11px;font-weight:600;opacity:.7;letter-spacing:.06em;white-space:nowrap}
-  .foot{margin:38px 0 0;font-size:11px;letter-spacing:.08em;color:rgba(138,160,166,.55)}
-  @media (max-width:480px){
-    main{padding:44px 20px 36px}
-    .download{width:100%;min-width:0;flex-wrap:wrap}
-    .btns{width:100%}
-    .meta{width:100%;text-align:left;padding-left:34px}
-  }
-  @media (prefers-reduced-motion:reduce){
-    .download{transition:none}
-    .download:hover,.download:active{transform:none}
-  }
+<html lang="zh-CN"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>conex64 语法文档</title><style>* { box-sizing: border-box; } body {margin: 0;}*{box-sizing:border-box;margin-top:0px;margin-right:0px;margin-bottom:0px;margin-left:0px;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;}body{margin-top:0px;margin-right:0px;margin-bottom:0px;margin-left:0px;font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;color:rgb(36, 41, 47);background-image:none;background-position-x:0%;background-position-y:0%;background-size:auto;background-repeat:repeat;background-attachment:scroll;background-origin:padding-box;background-clip:border-box;background-color:rgb(255, 255, 255);font-size:16px;line-height:1.85;}.sidebar{position:fixed;top:0px;left:0px;bottom:0px;width:290px;background-image:none;background-position-x:0%;background-position-y:0%;background-size:auto;background-repeat:repeat;background-attachment:scroll;background-origin:padding-box;background-clip:border-box;background-color:rgb(250, 251, 252);border-right-width:1px;border-right-style:solid;border-right-color:rgb(228, 231, 235);overflow-y:auto;padding-top:26px;padding-right:0px;padding-bottom:40px;padding-left:0px;transition-behavior:normal;transition-duration:0.28s;transition-timing-function:ease;transition-delay:0s;transition-property:transform;}.doc-title{padding-top:0px;padding-right:24px;padding-bottom:18px;padding-left:24px;font-size:15px;font-weight:600;color:rgb(36, 41, 47);}.cat{padding-top:12px;padding-right:24px;padding-bottom:6px;padding-left:24px;font-size:13px;color:rgb(138, 145, 155);letter-spacing:0.05em;font-weight:600;}.nav-link{display:block;padding-top:6px;padding-right:24px;padding-bottom:6px;padding-left:30px;color:rgb(58, 65, 73);text-decoration-line:none;text-decoration-thickness:initial;text-decoration-style:initial;text-decoration-color:initial;font-size:14.5px;border-left-width:3px;border-left-style:solid;border-left-color:transparent;background-image:none;background-color:rgb(238, 245, 255);}.nav-link:hover{background-image:none;background-position-x:0%;background-position-y:0%;background-size:auto;background-repeat:repeat;background-attachment:scroll;background-origin:padding-box;background-clip:border-box;background-color:rgb(240, 243, 246);color:rgb(26, 115, 232);}.nav-link.active{color:rgb(26, 115, 232);border-left-color:rgb(26, 115, 232);background-image:none;background-position-x:0%;background-position-y:0%;background-size:auto;background-repeat:repeat;background-attachment:scroll;background-origin:padding-box;background-clip:border-box;background-color:rgb(238, 245, 255);font-weight:600;}.main{margin-left:290px;min-height:100vh;padding-top:0px;padding-right:0px;padding-bottom:90px;padding-left:0px;transition-behavior:normal;transition-duration:0.28s;transition-timing-function:ease;transition-delay:0s;transition-property:margin-left;}.topbar{height:54px;display:flex;align-items:center;justify-content:space-between;padding-top:0px;padding-right:48px;padding-bottom:0px;padding-left:48px;color:rgb(154, 161, 170);font-size:18px;}.content{max-width:880px;margin-top:0px;margin-right:auto;margin-bottom:0px;margin-left:auto;padding-top:24px;padding-right:56px;padding-bottom:60px;padding-left:56px;}.page{display:none;}.page.active{display:block;}h1{font-size:34px;font-weight:700;letter-spacing:0.01em;margin-top:18px;margin-right:0px;margin-bottom:22px;margin-left:0px;}hr{border-right-width:0px;border-bottom-width:0px;border-left-width:0px;border-right-style:none;border-bottom-style:none;border-left-style:none;border-right-color:currentcolor;border-bottom-color:currentcolor;border-left-color:currentcolor;border-image-source:none;border-image-slice:100%;border-image-width:1;border-image-outset:0;border-image-repeat:stretch;border-top-width:1px;border-top-style:solid;border-top-color:rgb(230, 232, 235);margin-top:0px;margin-right:0px;margin-bottom:30px;margin-left:0px;}p{margin-top:0px;margin-right:0px;margin-bottom:20px;margin-left:0px;color:rgb(43, 49, 56);}pre{background-image:none;background-position-x:0%;background-position-y:0%;background-size:auto;background-repeat:repeat;background-attachment:scroll;background-origin:padding-box;background-clip:border-box;background-color:rgb(246, 247, 249);border-top-left-radius:6px;border-top-right-radius:6px;border-bottom-right-radius:6px;border-bottom-left-radius:6px;padding-top:20px;padding-right:24px;padding-bottom:20px;padding-left:24px;margin-top:0px;margin-right:0px;margin-bottom:24px;margin-left:0px;overflow-x:auto;font-family:Consolas, SFMono-Regular, Menlo, "Courier New", monospace;font-size:14px;line-height:1.7;color:rgb(36, 41, 47);}code{font-family:Consolas, SFMono-Regular, Menlo, "Courier New", monospace;}.tablewrap{overflow-x:auto;margin-top:0px;margin-right:0px;margin-bottom:24px;margin-left:0px;}table{border-collapse:collapse;width:100%;font-size:14.5px;}th, td{border-top-width:1px;border-right-width:1px;border-bottom-width:1px;border-left-width:1px;border-top-style:solid;border-right-style:solid;border-bottom-style:solid;border-left-style:solid;border-top-color:rgb(228, 231, 235);border-right-color:rgb(228, 231, 235);border-bottom-color:rgb(228, 231, 235);border-left-color:rgb(228, 231, 235);border-image-source:none;border-image-slice:100%;border-image-width:1;border-image-outset:0;border-image-repeat:stretch;padding-top:8px;padding-right:14px;padding-bottom:8px;padding-left:14px;text-align:left;}th{background-image:none;background-position-x:0%;background-position-y:0%;background-size:auto;background-repeat:repeat;background-attachment:scroll;background-origin:padding-box;background-clip:border-box;background-color:rgb(246, 247, 249);font-weight:600;}.pager{position:fixed;bottom:0px;left:290px;right:0px;height:64px;display:flex;align-items:center;justify-content:space-between;padding-top:0px;padding-right:40px;padding-bottom:0px;padding-left:40px;pointer-events:none;transition-behavior:normal;transition-duration:0.28s;transition-timing-function:ease;transition-delay:0s;transition-property:left;}.pager a{pointer-events:auto;color:rgb(185, 191, 199);font-size:34px;text-decoration-line:none;text-decoration-thickness:initial;text-decoration-style:initial;text-decoration-color:initial;user-select:none;line-height:1;}.pager a.on{color:rgb(91, 99, 109);}.pager a.on:hover{color:rgb(26, 115, 232);}.pager a.off{color:rgb(226, 229, 233);cursor:default;}.toggle{width:34px;height:34px;border-top-width:0px;border-right-width:0px;border-bottom-width:0px;border-left-width:0px;border-top-style:none;border-right-style:none;border-bottom-style:none;border-left-style:none;border-top-color:currentcolor;border-right-color:currentcolor;border-bottom-color:currentcolor;border-left-color:currentcolor;border-image-source:none;border-image-slice:100%;border-image-width:1;border-image-outset:0;border-image-repeat:stretch;background-image:none;background-position-x:0%;background-position-y:0%;background-size:auto;background-repeat:repeat;background-attachment:scroll;background-origin:padding-box;background-clip:border-box;background-color:transparent;cursor:pointer;display:flex;flex-direction:column;justify-content:center;row-gap:5px;column-gap:5px;padding-top:5px;padding-right:5px;padding-bottom:5px;padding-left:5px;border-top-left-radius:5px;border-top-right-radius:5px;border-bottom-right-radius:5px;border-bottom-left-radius:5px;}.toggle:hover{background-image:none;background-position-x:0%;background-position-y:0%;background-size:auto;background-repeat:repeat;background-attachment:scroll;background-origin:padding-box;background-clip:border-box;background-color:rgb(240, 243, 246);}.toggle span{display:block;height:2px;width:22px;background-image:none;background-position-x:0%;background-position-y:0%;background-size:auto;background-repeat:repeat;background-attachment:scroll;background-origin:padding-box;background-clip:border-box;background-color:rgb(122, 130, 140);border-top-left-radius:2px;border-top-right-radius:2px;border-bottom-right-radius:2px;border-bottom-left-radius:2px;transition-behavior:normal;transition-duration:0.2s;transition-timing-function:ease;transition-delay:0s;transition-property:background;}.toggle:hover span{background-image:none;background-position-x:0%;background-position-y:0%;background-size:auto;background-repeat:repeat;background-attachment:scroll;background-origin:padding-box;background-clip:border-box;background-color:rgb(26, 115, 232);}body.nav-collapsed .sidebar{transform:translateX(-100%);}body.nav-collapsed .main{margin-left:0px;}body.nav-collapsed .pager{left:0px;}@media (max-width: 900px){.sidebar{width:230px;}.main{margin-left:230px;left:230px;}.pager{margin-left:230px;left:230px;}.content{padding-top:24px;padding-right:28px;padding-bottom:60px;padding-left:28px;}}
+.download{display:inline-flex;align-items:center;gap:14px;min-width:288px;padding:16px 22px;border:1px solid rgba(26,115,232,.45);border-radius:14px;background:linear-gradient(135deg,#1a73e8,#1558c0);color:#fff;text-decoration:none;font-weight:700;font-size:16px;box-shadow:0 10px 30px rgba(26,115,232,.18);transition:transform .18s ease,box-shadow .18s ease,background .18s ease;}
+.download:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(26,115,232,.26)}
+.download:active{transform:translateY(0)}
+.download:focus-visible{outline:3px solid #1a73e8;outline-offset:4px}
+.btns{display:flex;flex-direction:column;align-items:flex-start;gap:14px;margin:0 0 24px}
+.download.secondary{background:transparent;color:#1a73e8;font-weight:600;box-shadow:inset 0 0 0 1px rgba(26,115,232,.4)}
+.download.secondary:hover{background:rgba(26,115,232,.06);box-shadow:0 10px 28px rgba(26,115,232,.12),inset 0 0 0 1px rgba(26,115,232,.6)}
+.ico{font-size:20px;line-height:1}
+.label{flex:1;text-align:left}
+.meta{font-size:11px;font-weight:600;opacity:.75;letter-spacing:.06em;white-space:nowrap}
+.notes{font-size:12px;line-height:1.85;color:rgb(138,145,155);white-space:pre-line;max-width:36em}
+.foot{font-size:11px;letter-spacing:.08em;color:rgb(154,161,170)}
+@media (max-width:480px){.download{width:100%;min-width:0;flex-wrap:wrap}.btns{width:100%}.meta{width:100%;text-align:left;padding-left:34px}}
+@media (prefers-reduced-motion:reduce){.download{transition:none}.download:hover,.download:active{transform:none}}
 </style>
-</head>
-<body>
-<main>
-  <svg class="mark" viewBox="0 0 64 64" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-    <path d="M32 5 L55 49 H9 Z" fill="none" stroke="#5eead4" stroke-width="2.5" stroke-linejoin="round"/>
-    <ellipse cx="32" cy="49" rx="23" ry="6.5" fill="none" stroke="#34d399" stroke-width="2.5"/>
-    <path d="M32 5 L32 49" stroke="rgba(94,234,212,.35)" stroke-width="1.5" stroke-dasharray="3 4"/>
-  </svg>
 
-  <h1>cone</h1>
-  <p class="ver">0.9.6</p>
-  <p class="tagline">直接由 cone 源码生成 MASM32 汇编源文件</p>
-  <div class="btns">
-  <a class="download" href="./cone-0.9.wx86.7z" download="cone-0.9.wx86.7z" aria-label="下载 cone 0.9.w 最新版（x86，7z）">
-    <span class="ico" aria-hidden="true">&#8595;</span>
-    <span class="label">下载 cone 0.9.w</span>
-    <span class="meta">最新版 · Windows x86 · 7Z</span>
-  </a>
-  <a class="download secondary" href="./cone-0.9.6.zip" download="cone-0.9.6.zip" aria-label="下载 cone 0.9.6 发行包">
-    <span class="ico" aria-hidden="true">&#8595;</span>
-    <span class="label">下载 cone 0.9.6</span>
-    <span class="meta">Windows · MASM32 · ZIP</span>
-  </a>
-  <a class="download secondary" href="./cone-0.9.e.zip" download="cone-0.9.e.zip" aria-label="下载 cone 0.9.e 发行包">
-    <span class="ico" aria-hidden="true">&#8595;</span>
-    <span class="label">下载 cone 0.9.e</span>
-    <span class="meta">Windows · LLVM x64 · ZIP</span>
-  </a>
-  <a class="download secondary" href="./cone-0.9.p.zip" download="cone-0.9.p.zip" aria-label="下载 cone 0.9.p 发行包">
-    <span class="ico" aria-hidden="true">&#8595;</span>
-    <span class="label">下载 cone 0.9.p</span>
-    <span class="meta">Windows · ZIP</span>
-  </a>
-  </div>
-
-  <p class="notes">cone0.9.e最新更新:
+</head><body style="background-image:none;"><aside class="sidebar"><div class="doc-title">conex64 语法文档</div><nav id="nav"><div class="cat">基本语法</div><a data-i="0" href="#0" class="nav-link">下载</a><a data-i="1" href="#1" class="nav-link">Hello World</a><a data-i="2" href="#2" class="nav-link">注释</a><a data-i="3" href="#3" class="nav-link">conex64 关键字</a><a data-i="4" href="#4" class="nav-link">类型</a><a data-i="5" href="#5" class="nav-link">顶层声明</a><a data-i="6" href="#6" class="nav-link">字符串与字符</a><a data-i="7" href="#7" class="nav-link">常量与枚举</a><a data-i="8" href="#8" class="nav-link">函数</a><a data-i="9" href="#9" class="nav-link">语句与控制流</a><div class="cat">扩展语法</div><a data-i="10" href="#10" class="nav-link">外部符号与链接库</a><a data-i="11" href="#11" class="nav-link">编译期宏</a><a data-i="12" href="#12" class="nav-link">条件编译</a><a data-i="13" href="#13" class="nav-link">异常处理</a><a data-i="14" href="#14" class="nav-link">浮点与转换</a><a data-i="15" href="#15" class="nav-link">结构体</a><a data-i="16" href="#16" class="nav-link">asm64 内联汇编</a><a data-i="17" href="#17" class="nav-link">命令行附加参数</a><a data-i="18" href="#18" class="nav-link">不支持清单</a><a data-i="19" href="#19" class="nav-link">解引用</a><a data-i="20" href="#20" class="nav-link">标准库与示例</a></nav></aside><div class="main"><div class="topbar"><button id="toggle" aria-label="收起目录" aria-expanded="true" class="toggle"><span></span><span></span><span></span></button></div><div id="content" class="content"><section data-i="0" id="p0" class="page"><h1>下载</h1><hr><p>Conelang版本下载</p><div class="btns">
+<a class="download" href="./cone-0.9.y.7z" download="cone-0.9.y.7z" aria-label="下载 cone 0.9.y 最新版（7z）"><span class="ico" aria-hidden="true">&#8595;</span><span class="label">下载 cone 0.9.y</span><span class="meta">最新版 · Windows x64 · 7Z</span></a>
+<a class="download secondary" href="./cone-0.9.6.zip" download="cone-0.9.6.zip" aria-label="下载 cone 0.9.6 发行包"><span class="ico" aria-hidden="true">&#8595;</span><span class="label">下载 cone 0.9.6</span><span class="meta">Windows · MASM32 · ZIP</span></a>
+<a class="download secondary" href="./cone-0.9.e.zip" download="cone-0.9.e.zip" aria-label="下载 cone 0.9.e 发行包"><span class="ico" aria-hidden="true">&#8595;</span><span class="label">下载 cone 0.9.e</span><span class="meta">Windows · LLVM x64 · ZIP</span></a>
+<a class="download secondary" href="./cone-0.9.p.zip" download="cone-0.9.p.zip" aria-label="下载 cone 0.9.p 发行包"><span class="ico" aria-hidden="true">&#8595;</span><span class="label">下载 cone 0.9.p</span><span class="meta">Windows · ZIP</span></a>
+</div><p class="notes">cone0.9.e最新更新:
 1.支持-llvm:x64后端
 2.x64全面cone语法，尽可能兼容conex86语法，conex64移除了asm{}块、seg块、win{}块、裸reg操作
 3.x86与x64分离，x86更底层，后端为masm32或者用户自指定；x64后端为为llvm23.1.6.0
 预计更新：x64端asm64{}块支持、标准库完善、头文件完善
-By Junze Mar</p>
+By Junze Mar</p><p class="foot">Conev0.9.6 Copyright 2026 Compiler</p></section><section data-i="1" id="p1" class="page"><h1>Hello World</h1><hr><p>cone 源文件以 .cone 为扩展名。Cone语言是一门编译型语言，目前有且仅有两个后端，<br>一是masm32的x86后端<br>二是llvm的x64后端(当然其实llvm其实支持x86后端)<br>Cone语言由<i><b>Junze Mar</b></i>开发，简单好学，但是属于<b>娱乐性</b>编译器<b>玩具</b>哦！<br><br>Hello World自然必不可少！</p><pre><code>import msvcrt64<br>def main()int{<br>	printf("Hello World!\n")<br>	return 0<br>}<br>end main</code></pre><p>printf 将值打印到标准输出。</p><pre><code>cone -llvm:x64 hello.cone</code></pre></section><section data-i="2" id="p2" class="page"><h1>注释</h1><hr><p>注释以分号开始，到行尾结束。目前暂不支持多行注释(⓿_⓿)，预计不会支持</p><pre><code>; 注释到行尾
+int n=1    ; 行尾注释</code></pre></section><section data-i="3" id="p3" class="page"><h1>conex64 关键字</h1><hr><p>cone 关键字大小写不敏感，关键字为保留标识符。</p><div class="tablewrap"><table><thead><tr><th>类别</th><th>关键字</th></tr></thead><tbody><tr><td>类型</td><td>byte word int long f32 f64 unsigned signed</td></tr><tr><td>声明</td><td>def end return func import include struct typedef enum equ const export c stdcall</td></tr><tr><td>编译期</td><td>defined defsym ifdef ifndef elsedef exitm vararg req align</td></tr><tr><td>控制流</td><td>if elseif else for break continue match case default</td></tr><tr><td>异常</td><td>try except</td></tr><tr><td>保留标识符</td><td>fuck __compile__ __link__</td></tr></tbody></table></div><p>内置编译期符号 CONE_X64 / CONE_X86 供条件编译使用。win 关键字在 x64 下禁用。</p><p>x64 下无 MASM32 保留字表；title / proc / invoke / mov / eax 等可作普通标识符。</p><pre><code>int mov=11
+int eax=66
+title:"数据标签",0</code></pre></section><section data-i="4" id="p4" class="page"><h1>类型</h1><hr><p>基本类型有且仅有六类；typedef 别名继承基础类型宽度，conelang是弱(无)类型语言，类型主要区分字节数。</p><div class="tablewrap"><table><thead><tr><th>cone</th><th>字节</th><th>说明</th></tr></thead><tbody><tr><td>byte</td><td>1</td><td></td></tr><tr><td>word</td><td>2</td><td></td></tr><tr><td>int</td><td>4</td><td>默认整数类型</td></tr><tr><td>long</td><td>8</td><td></td></tr><tr><td>f32</td><td>4</td><td>IEEE 单精度</td></tr><tr><td>f64</td><td>8</td><td>IEEE 双精度</td></tr></tbody></table></div><pre><code>typedef void long
+typedef myint int
+struct q align{ a byte  b int  z byte }</code></pre><p>struct 默认<b>紧凑布局</b>；struct NAME align{...} 按 <b><i>Windows x64 ABI</i></b> 插入 padding。sizeof(...) 编译期求值，结果为字节数。</p><pre><code>int arr[8]
+N equ sizeof(arr)      ; 32</code></pre></section><section data-i="5" id="p5" class="page"><h1>顶层声明</h1><hr><p>顶层声明包括变量、数组、数据、结构体、常量、类型别名、编译期宏与入口。</p><pre><code>int  n
+f64 pi=3.14
+int arr[8]
+byte buf[4]=1,2,3,4
+fmt:"float: i=%d f=%d",0dh,0ah,0
+tbl:0dh,0ah,0
+struct sample{ ratio f64  n int  small f32 }
+sample g={2.5,7,1.25}
+EXCEPTION_ACCESS_VIOLATION equ 0C0000005h
+typedef myint int
+end main</code></pre><p>const 声明只读数据。</p></section><section data-i="6" id="p6" class="page"><h1>字符串与字符</h1><hr><p>冒号定义的字符串为原样内容，不转义；控制字节以数值项接在字符串后。</p><pre><code>cro:"C:\new\tab",0
+symbol:"\\.\ktapi",0
+fmt:"x=%d",0dh,0ah,0</code></pre><p>表达式位置的字符串支持转义，末尾自动补 1 字节 NUL。</p><pre><code>printf("line1\nline2")
+MessageBoxA(0,"Hi","Cone",0)</code></pre><p>转义表：\n=0x0A、\r=0x0D、\t=0x09、\b=0x08、\f=0x0C、\v=0x0B、\a=0x07、\0=0x00、\\=0x5C、\"、\'、\xHH（两位十六进制字节）。</p><p>单引号字符单量按整数立即数处理，可用于 equ、实参、结构体静态初值与 [] 地址位移。w"..." 按 UTF-16LE 编码且自带 2 字节 NUL。</p><pre><code>EQUC equ 'a'
+wcap:w"Cone 标题"</code></pre></section><section data-i="7" id="p7" class="page"><h1>常量与枚举</h1><hr><p>equ 折叠整数常量表达式；引用处直接改为数值。enum 展开成等价的 equ 序列，首项为 0，后续为上一项加 1。</p><pre><code>MAX equ 100
+HEXCODE equ 0C0000005h
+SUM equ 1+2*4-1/3
+enum color{ red, green, blue }
+enum flags{ AA=1, BB=10, CC }</code></pre><p>enum 成员之间用逗号分隔或单独一行；带 = 的表达式可引用已定义的 equ 与前面的 enum 成员。</p></section><section data-i="8" id="p8" class="page"><h1>函数</h1><hr><p>def关键字定义函数，返回类型于调用约定 / export 之后；省略时按 int 处理。<br>调用约定有C、stdcall，保留这两个仅仅为了兼容conex86，conex64统一<b><i>Windowsx64ABI</i></b><br>使用关键字func声明函数，export声明函数为导出函数。</p><pre><code>def scale(v:f64, k:f64) f64{
+    return v*k
+}
+def sum3(a:int, b:int, c:int) int{
+    return a+b+c
+}
+def main() export int{
+    return 0
+}</code></pre><pre><code>f64 r=scale(3.5, 2.0)
+int n=sum3(1,2,3)
+printf(addr fmt, n, r)
+risky(7)</code></pre><p>函数可以互相调用、递归调用；前向声明用 func 与 def 同名。形参与返回值支持基本类型与结构体。变参函数按 C varargs 提升：窄整数提升为 int，f32 提升为 f64。</p><p>x64 下无 MASM32 保留字表；标识符可含 @ $ ?<br></p><pre><code>int mov=11
+int q$st=9
+def add@(x@:int, y?:int) export int{ return x@+y? }</code></pre><p>end 指定的入口函数由 return 结束进程。</p></section><section data-i="9" id="p9" class="page"><h1>语句与控制流</h1><hr><p>函数体内允许局部声明与初值、赋值、自增自减、调用语句、if / elseif / else、for、match / case / default、return 与 try / except。</p><pre><code>int i=0
+f64 fv=3.5
+i=i+1
+i++
+if fv&gt;1.0{ i=1 } elseif fv&lt;0.0{ i=2 } else{ i=3 }
+for i&lt;3{ i++ }
+match i{ case 1{ i=0 } case 2{ i=1 } default{ i=2 } }
+return i</code></pre><p>break / continue 只在 for 内有效。整数与浮点可以混合运算，按目标类型转换；浮点不支持 % 取模与位运算符。皆属于较常见语法</p></section><section data-i="10" id="p10" class="page"><h1>外部符号与链接库</h1><hr><p>import 为源码级导入，合并 std/name.cone 或源码目录/name.cone。func 声明外部函数原型（或向前声明），必须写返回类型<br>include 只影响链接命令行，导入<b>导入库</b>或者<b>静态库</b></p><pre><code>import x64crt
+include msvcrt
+include kernel32.lib
+func printf(:long,:vararg)int
+func ExitProcess(:int) stdcall int</code></pre><p>c / stdcall 在 x64 下都不产生符号修饰。include xxx 链接 xxx.lib；include xxx.yyy 链接 xxx.yyy。</p><p>需要 printf 等 CRT 函数时，写 include msvcrt 或按所用 CRT 写 include ucrt / include vcruntime，也可用cone编译器的 -addl[...] 参数直接给库名。</p></section><section data-i="11" id="p11" class="page"><h1>编译期宏</h1><hr><p>defined 宏为编译期文本展开，可出现在任何 token 位置<br>exitm 返回文本或立即数；空宏展开成零个 token；宏名唯一，这参考了masm32</p><pre><code>defined PFILE{}
+defined TWICE(x:[req]){ exitm x*2 }
+defined FIRST(a,b:vararg){ exitm a }
+defined MAKE(){ BASE equ 10 }</code></pre><p>Win32 风格标注宏展开后只剩形参。</p><pre><code>typedef void long
+defined in{}
+defined out{}
+defined HANDLE{}
+defined DWORD{}
+func DeviceIoControl(in HANDLE hDevice:void, in DWORD dwIoControlCode:int)int</code></pre></section><section data-i="12" id="p12" class="page"><h1>条件编译</h1><hr><p>条件编译为源码级过滤；未选中分支里的声明与语句全部不参与后续解析。</p><pre><code>defsym LOCAL_SYM
+ifdef DEBUG{
+    N equ 100
+}
+elsedef{
+    N equ 7
+}
+ifndef NEVERSET{ M equ 3 }</code></pre><p>符号集合 = 命令行 -D[NAME] ∪ 源码 defsym NAME ∪ defined 宏定义 ∪ 内置 CONE_X64 / CONE_X86。elsedef 必须紧跟对应块的 }。</p></section><section data-i="13" id="p13" class="page"><h1>异常处理</h1><hr><p>一条 try 至少有一个 except；except 的 ErrorType 必须是编译期常量表达式；不带 ErrorType 的通配 except{} 必须是最后一个分支。</p><pre><code>EXCEPTION_INT_DIVIDE_BY_ZERO equ 0C0000094h
+func risky(:int)int
+def guard(x:int) int{
+    int r=0
+    try{
+        r=risky(x)
+    }
+    except EXCEPTION_INT_DIVIDE_BY_ZERO{
+        r=-1
+    }
+    except{
+        r=-3+fuck
+    }
+    return r
+}</code></pre><p>保留标识符 fuck 存放进入 except 分支时本次异常的 ExceptionCode<br>fuck标识符目前只在<b><i>conex86</i></b>后端生效，此处<b>笔误</b>，后续会支持x64</p></section><section data-i="14" id="p14" class="page"><h1>浮点与转换</h1><hr><p>f32 为单精度，f64 为双精度</p><pre><code>func DrawGrid(slices:int,spacing:f32)int
+func Scale(v:f64,k:f64)f64
+DrawGrid(20,1.0)
+Scale(3.14,2.0)</code></pre><p>基本类型强制转换写作 byte(...) / word(...) / int(...) / long(...) / f32(...) / f64(...)，type 必须紧邻 (</p><pre><code>f32 s=1.25
+f64 d=2.0
+int n=int(3.7)</code></pre><p>整数与浮点混合运算时按目标类型转换；浮点运算按 IEEE-754 默认语义执行，浮点比较遇 NaN 一律为 false。</p></section><section data-i="15" id="p15" class="page"><h1>结构体</h1><hr><p>struct 成员名在前、类型在后，参考masm32</p><pre><code>struct Vector3 align{ x f32  y f32  z f32 }
+Vector3 v={1.0,2.0,3.0}
+Vector3 w=Vector3{4.0,5.0,6.0}
+def delta() f32{
+    Vector3 fwd={v.x-w.x,v.y-w.y,v.z-w.z}
+    return fwd.x
+}</code></pre><p>允许的初值项：整数与常量四则位运算、equ / enum 常量、sizeof(...)、Type.member 偏移、addr 全局标识符、浮点字面量、嵌套结构体值。addr 的目标必须是全局符号，毕竟不可能让cone编译器给你的结构体中生成lea指令啊(\^o^/)，接收成员自然必须是 long。</p><pre><code>struct WCAD{ attrib int  pvdata long  cbdata int }
+struct ACCENT{ state int  flags int  color int  anim int }
+ACCENT accent={4,0,338888FFh,0}
+WCAD adata={19,addr accent,sizeof(accent)}</code></pre><p>成员访问用 g.ratio / origin.xx。结构体常量可作实参、赋值右值、return 值，也可用 addr 取其地址。</p><p>1 / 2 / 4 / 8 字节结构体按值传，其它尺寸按指针传；返回结构体由调用方提供存储。结构体返回调用只能作结构体形参或结构体赋值的右值。局部结构体初值允许运行时表达式；全局初值只接受编译期常量。</p><pre><code>struct big{ aa int  bb int  cc int }
+big gbig={1,2,3}
+def mkbig() big{
+    return gbig
+}
+def start() int{
+    big a=mkbig()
+    return 0
+}</code></pre></section><section data-i="16" id="p16" class="page"><h1>asm64 内联汇编</h1><hr><p>函数体内写 asm64{...}，仅支持masm64 语法，让masm64编写如鱼得水。支持 type ptr、[...]、标号、db/dw/dd/dq 与 N dup(...)；MASM 伪指令整行报错。</p><pre><code>def copyblock(dst:long, src:long, n:int) int{
+    asm64{
+        mov rdi, dst
+        mov rsi, src
+        mov ecx, n
+        cld
+        rep movsb
+    }
+    return 0
+}</code></pre><div class="tablewrap"><table><thead><tr><th>写法</th><th>含义</th></tr></thead><tbody><tr><td>裸 cone 局部 / 形参名</td><td>内存操作数（读写变量内容）</td></tr><tr><td>%name / %+name</td><td>变量地址</td></tr><tr><td>type ptr %name</td><td>带尺寸限定的变量内存操作数</td></tr><tr><td>equ 常量 / 别名、sizeof(...)、Type.member</td><td>正文里直接写名字，编译期折叠，不加 %</td></tr><tr><td>[rip + %gvar]</td><td>全局符号相对寻址</td></tr><tr><td>lea reg, %gvar</td><td>取全局变量地址</td></tr><tr><td>call 外部函数名</td><td>汇编器符号引用，需 include 对应导入库</td></tr><tr><td>%%</td><td>转义的字面 %</td></tr></tbody></table></div><pre><code>CHAR_BLANK equ 20h
+def scan(buf:long) int{
+    asm64{
+        mov rsi, buf
+    lp:
+        mov al, byte ptr [rsi]
+        cmp al, CHAR_BLANK
+        jne done
+        inc rsi
+        jmp lp
+    done:
+    }
+    return 0
+}</code></pre><p>单冒号 xxx: 为块内局部标号，双冒号 xxx:: 为全局标号。@@: 与 @B / @F 为匿名标号。</p><p>函数体内<b>禁止</b> ret / retn / retf / iret* / sysret / sysexit / leave 等退出指令；控制流须落到 cone 的 return。</p></section><section data-i="17" id="p17" class="page"><h1>命令行附加参数</h1><hr><p>-addm[内容] 附加给编译命令，-addl[内容] 附加给链接命令。方括号内的空格是普通字符；多次给出按出现顺序累加。</p><pre><code>cone -llvm:x64 -addl[/libpath:Z:\masm64\masm64\lib64] a.cone
+cone -llvm:x64 -addl[/libpath:Z:\masm64\masm64\lib64] -addl[user32.lib] a.cone</code></pre><p>源码里的 __compile__ "..." / __link__ "..." 等价于 -addm / -addl。多文件联合链接时只有带 end 名字的单元提供入口。</p><pre><code>cone -llvm:x64 -O2 -out[app] a.cone b.cone c.cone</code></pre></section><section data-i="18" id="p18" class="page"><h1>不支持清单</h1><hr><p>以下写法在 -llvm:x64 下不支持<br>即：显然，以下内容多为conex86支持</p><div class="tablewrap"><table><thead><tr><th>写法</th><th>替代做法</th></tr></thead><tbody><tr><td>win.* / win{}</td><td>func 声明、import x64crt、include 对应库</td></tr><tr><td>asm{}（32 位内联汇编）</td><td>走默认 x86 后端</td></tr><tr><td>asm64{} 里的 MASM 伪指令</td><td>只写汇编指令；%变量 引用 cone 变量</td></tr><tr><td>seg 自定义段</td><td>走默认 x86 后端</td></tr><tr><td>显式寄存器（eax 等）</td><td>走默认 x86 后端</td></tr><tr><td>efunc</td><td>改用 func 声明</td></tr><tr><td>import 名字.dll</td><td>include 名字.lib 或 func 声明</td></tr><tr><td>os.* 外部调用</td><td>func 声明 CRT 函数或 import x64crt</td></tr><tr><td>32 位整数地址解引用</td><td>数组 / 结构体成员语法</td></tr><tr><td>-llvm:x86</td><td>不带 -llvm 直接编译</td></tr></tbody></table></div></section><section data-i="19" id="p19" class="page"><h1>引用与解引用</h1><hr><p>采用<b>引用</b>和<b>解引用</b>这两个名称是为了让不懂<b><i>汇编</i></b>的同学也能明白<br>引用：就目前最新版的cone0.9.y来说，使用lea指令或者addr关键字来获取变量、函数、结构体实例等有地址object的地址，lea指令自然需要asm64{}包裹，addr关键字即address缩写<br>解引用：<br>&nbsp; &nbsp; 这里的解引用实质是指<i><b>间接寻址</b></i>，相当于C语言中的*(p)，即从内存中读取内存地址进行解引用。<br>可用如下C代码示例与masm示例，而conelang的解引用形式在最后，如果读者真的懂了会发现conelang两种写法等价：</p><pre style="background-image:none;background-color:rgb(246, 247, 249);"><code>C:
+  int a=22852<br>  void * p=&amp;a	//p=addr a<br>  *(p)=22853	//a=22853
+masm64:
+  a dd 22852
+  b dq ?
+  ...
+  lea rax,a
+  mov b,rax
+  mov dword ptr [rax],22853
+Cone:
+  int a=22852
+  long p=addr a
+  [int p]=22853    ;等价于[p]，解引用中int尺寸可省略
+Cone:
+  int a=22852
+  long p=addr a
+  [int [long addr p]]=22853    ;等价于[[long addr p]]，解引用中int尺寸可省略
 
-  <p class="foot">Conev0.9.6 Copyright 2026 Compiler</p>
-</main>
-</body>
-</html>
+</code></pre></section><section data-i="20" id="p20" class="page"><h1>标准库与示例</h1><hr><p>发行版提供以下标准库。</p><pre><code>std/os64.cone      一些声明、定义
+std/msvcrt64.cone      CRT 外部函数声明（printf / puts / malloc 等）
+std/nt.cone
+std/dwm64.cone
+...
+<br></code></pre><pre><code>def KtapiReadPhysicalMemory(_phys:long,_dst:void,_len:int)int{<br>    if _len&lt;=0 { return FALSE }<br>    void va = KtapiMapPhysicalMemory(_phys,_len)<br>    if va==NULL { return FALSE }<br>    asm64{<br>        cld<br>        mov rsi,va<br>        mov rdi,_dst<br>        mov ecx,_len<br>        rep movsb<br>    }<br>    KtapiUnmapView(va)<br>    return TRUE<br>}</code></pre></section></div><div class="pager"><a id="prev" href="#">‹</a><a id="next" href="#">›</a></div></div><script>
+(function(){
+  var links=[].slice.call(document.querySelectorAll('.nav-link'));
+  var pages=[].slice.call(document.querySelectorAll('.page'));
+  var prev=document.getElementById('prev'), next=document.getElementById('next');
+  var cur=0;
+  function show(i){
+    cur=Math.max(0,Math.min(pages.length-1,i));
+    links.forEach(function(a,k){a.classList.toggle('active',k===cur)});
+    pages.forEach(function(p,k){p.classList.toggle('active',k===cur)});
+    prev.className=cur>0?'on':'off'; next.className=cur<pages.length-1?'on':'off';
+    document.querySelector('.main').scrollTop=0; window.scrollTo(0,0);
+    history.replaceState(null,'','#'+cur);
+    var a=links[cur]; if(a){var t=a.offsetTop-160; document.querySelector('.sidebar').scrollTop=Math.max(0,t);}
+  }
+  links.forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();show(+a.dataset.i)})});
+  prev.addEventListener('click',function(e){e.preventDefault();if(cur>0)show(cur-1)});
+  next.addEventListener('click',function(e){e.preventDefault();if(cur<pages.length-1)show(cur+1)});
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowLeft'&&cur>0)show(cur-1);
+    if(e.key==='ArrowRight'&&cur<pages.length-1)show(cur+1);
+  });
+  var toggle=document.getElementById('toggle');
+  function setNav(collapsed){
+    document.body.classList.toggle('nav-collapsed',collapsed);
+    toggle.setAttribute('aria-expanded',String(!collapsed));
+    toggle.setAttribute('aria-label',collapsed?'展开目录':'收起目录');
+  }
+  toggle.addEventListener('click',function(){setNav(!document.body.classList.contains('nav-collapsed'))});
+  var m=/#(\d+)$/.exec(location.hash);
+  show(m?+m[1]:0);
+})();
+</script></body></html>
